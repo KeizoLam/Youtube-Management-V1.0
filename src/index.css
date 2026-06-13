@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-navy-950: #050810;
+  --color-navy-900: #0A0F1E;
+  --color-navy-800: #151B2D;
+  --color-navy-700: #1E263C;
+  --color-accent-yellow: #FACC15;
+  --color-accent-yellow-hover: #EAB308;
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-navy-950 text-slate-200;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-navy-900/50 border border-white/5 backdrop-blur-sm rounded-2xl;
+  }
+  
+  .accent-button {
+    @apply bg-accent-yellow hover:bg-accent-yellow-hover text-navy-950 font-bold py-2.5 px-6 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full border-2 border-transparent bg-clip-padding;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-yellow/40;
+  }
+
+  .custom-scrollbar-mini::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar-mini::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar-mini::-webkit-scrollbar-thumb {
+    @apply bg-white/5 rounded-full hover:bg-accent-yellow/30 transition-colors;
+  }
+
+  .markdown-chat p {
+    @apply mb-2 last:mb-0;
+  }
+
+  .markdown-chat ul, .markdown-chat ol {
+    @apply mb-2 ml-4 list-outside;
+  }
+
+  .markdown-chat ul {
+    @apply list-disc;
+  }
+
+  .markdown-chat ol {
+    @apply list-decimal;
+  }
+
+  .markdown-chat li {
+    @apply mb-1;
+  }
+
+  .markdown-chat strong {
+    @apply font-bold text-white;
+  }
+
+  .markdown-chat code {
+    @apply bg-navy-900 px-1 rounded text-accent-yellow font-mono text-xs;
+  }
+
+  .user-markdown strong {
+    @apply text-navy-950;
+  }
+
+  .user-markdown code {
+    @apply bg-navy-950/20 text-navy-950;
+  }
+}
